@@ -36,6 +36,14 @@ Environment Variables:
 {% endfor %}
 
 {% endif %}
+{% if shellman.doc.prompt %}
+Prompts:
+{% for prompt in shellman.doc.prompt %}
+{{ indent_str }}{{ prompt.name }}
+{{ prompt.description|smartwrap(indent*2) }}
+{% endfor %}
+
+{% endif %}
 {% if shellman.doc.file %}
 Files:
 {% for file in shellman.doc.file %}
@@ -49,6 +57,14 @@ Exit Status:
 {% for exit in shellman.doc.exit %}
 {{ indent_str }}{{ exit.code }}
 {{ exit.description|smartwrap(indent*2) }}
+{% endfor %}
+
+{% endif %}
+{% if shellman.doc.trap %}
+Traps:
+{% for trap in shellman.doc.trap %}
+{{ indent_str }}{{ trap.name }}
+{{ trap.description|smartwrap(indent*2) }}
 {% endfor %}
 
 {% endif %}
@@ -73,6 +89,14 @@ Standard Error:
 {% for stderr in shellman.doc.stderr %}
 {{ stderr.text|smartwrap(indent) }}
 {% if not loop.last %}{{ "\n" }}{% endif %}
+{% endfor %}
+
+{% endif %}
+{% if shellman.doc.alias %}
+Aliases:
+{% for alias in shellman.doc.alias %}
+{{ indent_str }}{{ alias.name }}
+{{ alias.description|smartwrap(indent*2) }}
 {% endfor %}
 
 {% endif %}

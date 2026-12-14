@@ -43,6 +43,14 @@
 {% endfor %}
 
 {% endif %}
+{% if shellman.doc.prompt %}
+## Prompts
+{% for prompt in shellman.doc.prompt %}
+- *`{{ prompt.name }}`*:
+  {{ prompt.description|e|indent(2) }}
+{% endfor %}
+
+{% endif %}
 {% if shellman.doc.file %}
 ## Files
 {% for file in shellman.doc.file %}
@@ -56,6 +64,14 @@
 {% for exit in shellman.doc.exit %}
 - **`{{ exit.code }}`**:
   {{ exit.description|e|indent(2) }}
+{% endfor %}
+
+{% endif %}
+{% if shellman.doc.trap %}
+## Traps
+{% for trap in shellman.doc.trap %}
+- *`{{ trap.name }}`*:
+  {{ trap.description|e|indent(2) }}
 {% endfor %}
 
 {% endif %}
@@ -80,6 +96,14 @@
 {% for stderr in shellman.doc.stderr %}
 {{ stderr.text|e }}
 {% if not loop.last %}{{ "\n" }}{% endif %}
+{% endfor %}
+
+{% endif %}
+{% if shellman.doc.alias %}
+## Aliases
+{% for alias in shellman.doc.alias %}
+- *`{{ alias.name }}`*:
+  {{ alias.description|e|indent(2) }}
 {% endfor %}
 
 {% endif %}

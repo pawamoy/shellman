@@ -59,6 +59,15 @@ Version {{ shellman.doc.version[0].text }} - {% endif -%}
 {% endfor %}
 
 {% endif %}
+{% if shellman.doc.prompt %}
+.SH "PROMPTS"
+{% for prompt in shellman.doc.prompt %}
+.TP
+.B {{ prompt.name }}
+{{ prompt.description }}
+{% endfor %}
+
+{% endif %}
 {% if shellman.doc.file %}
 .SH "FILES"
 {% for file in shellman.doc.file %}
@@ -74,6 +83,15 @@ Version {{ shellman.doc.version[0].text }} - {% endif -%}
 .TP
 .B {{ exit.code }}
 {{ exit.description }}
+{% endfor %}
+
+{% endif %}
+{% if shellman.doc.trap %}
+.SH "TRAPS"
+{% for trap in shellman.doc.trap %}
+.TP
+.B {{ trap.name }}
+{{ trap.description }}
 {% endfor %}
 
 {% endif %}
@@ -98,6 +116,15 @@ Version {{ shellman.doc.version[0].text }} - {% endif -%}
 {% for stderr in shellman.doc.stderr %}
 {{ stderr.text }}
 {% if not loop.last %}{{ "\n" }}{% endif %}
+{% endfor %}
+
+{% endif %}
+{% if shellman.doc.alias %}
+.SH "ALIASES"
+{% for alias in shellman.doc.alias %}
+.TP
+.B {{ alias.name }}
+{{ alias.description }}
 {% endfor %}
 
 {% endif %}

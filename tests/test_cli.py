@@ -46,6 +46,62 @@ def test_show_help(capsys: pytest.CaptureFixture) -> None:
     assert "shellman" in captured.out
 
 
+@pytest.mark.parametrize(
+    ("template", "headings"),
+    [
+        ("helptext", ["Aliases:", "Prompts:", "Traps:"]),
+        ("manpage", ['.SH "ALIASES"', '.SH "PROMPTS"', '.SH "TRAPS"']),
+        ("manpage.md", ["**ALIASES**", "**PROMPTS**", "**TRAPS**"]),
+        ("wikipage", ["## Aliases", "## Prompts", "## Traps"]),
+    ],
+)
+def test_render_aliases_prompts_and_traps(template: str, headings: list[str], capsys: pytest.CaptureFixture) -> None:
+    """Render shell constructs in each full documentation template."""
+    result = main(["-t", template, get_fake_script("shellrc.sh")])
+
+    output = capsys.readouterr().out
+
+    assert result == 0
+    for heading in headings:
+        assert heading in output
+
+    # Every entry and both lines of each multiline description must be visible.
+    for text in (
+        "ll",
+        "List all files.",
+        "Include hidden files.",
+        "gs",
+        "Show the working tree status.",
+        "PS1",
+        "Show the current directory.",
+        "End with a dollar sign.",
+        "PS2",
+        "Mark a continued command.",
+        "EXIT",
+        "Remove temporary files.",
+        "Run after successful and failed commands.",
+        "INT",
+        "Stop the current operation.",
+    ):
+        assert text in output
+
+    if template == "wikipage":
+        assert "[Aliases](#aliases)" in output
+        assert "[Prompts](#prompts)" in output
+        assert "[Traps](#traps)" in output
+
+    # Scripts without the new tags must not gain empty sections or TOC entries.
+    assert main(["-t", template, get_fake_script("simple.sh")]) == 0
+
+    output = capsys.readouterr().out
+
+    for heading in headings:
+        assert heading not in output
+    assert "[Aliases](#aliases)" not in output
+    assert "[Prompts](#prompts)" not in output
+    assert "[Traps](#traps)" not in output
+
+
 def test_do_groffautoemphasis() -> None:
     """Test Groff auto-emphasis on uppercase words."""
     string = "I'm SO emphaSIzed!"

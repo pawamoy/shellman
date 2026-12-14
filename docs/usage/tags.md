@@ -2,6 +2,34 @@
 
 You will find here the list of supported tags and examples of how to use them.
 
+### Alias
+
+Use the alias tag to document a shell alias. The first word is the alias name. The remaining text is its description.
+
+**Syntax:**
+
+```
+## \alias NAME [DESCRIPTION...]
+```
+
+**Example:**
+
+```bash
+## \alias ll List all files in long format.
+## Include hidden files.
+alias ll='ls -la'
+
+## \alias gs
+## Show the working tree status.
+alias gs='git status'
+```
+
+**In templates:**
+
+- Reference: `{% for alias in shellman.doc.alias %}`
+- `{{ alias.name }}`: the alias name.
+- `{{ alias.description }}`: the alias description.
+
 ### Author
 
 The author tag is used to declare authors, usually one per tag.
@@ -484,6 +512,34 @@ The option tag is used to document one of your script options.
 - `{{ option.description }}`: the option's description.
 - `{{ option.signature }}`: the option's signature.
 
+### Prompt
+
+Use the prompt tag to document a shell prompt variable, such as `PS1` or `PS2`. The first word is the prompt name. The remaining text is its description.
+
+**Syntax:**
+
+```
+## \prompt NAME [DESCRIPTION...]
+```
+
+**Example:**
+
+```bash
+## \prompt PS1 Show the user, host, and current directory.
+## End with a dollar sign for regular users or a hash for root.
+PS1='\u@\h:\w\$ '
+
+## \prompt PS2
+## Indicate that the command continues on the next line.
+PS2='> '
+```
+
+**In templates:**
+
+- Reference: `{% for prompt in shellman.doc.prompt %}`
+- `{{ prompt.name }}`: the prompt name.
+- `{{ prompt.description }}`: the prompt description.
+
 ### See also
 
 The see also tag is used to mention other related things
@@ -571,6 +627,36 @@ and when/why.
 
 - Reference: `{% for stdout in shellman.doc.stdout %}`
 - `{{ stdout.text }}`: the text written after the tag.
+
+### Trap
+
+Use the trap tag to document a shell trap. The first word is the signal or event name. The remaining text describes the handler's behavior.
+
+**Syntax:**
+
+```
+## \trap NAME [DESCRIPTION...]
+```
+
+**Example:**
+
+```bash
+## \trap EXIT Remove temporary files when the script exits.
+## Run cleanup after both successful and failed commands.
+trap cleanup EXIT
+
+## \trap INT
+## Stop the current operation when interrupted.
+trap stop_operation INT
+```
+
+Use one tag per signal or event, including when a handler processes multiple signals.
+
+**In templates:**
+
+- Reference: `{% for trap in shellman.doc.trap %}`
+- `{{ trap.name }}`: the signal or event name.
+- `{{ trap.description }}`: the trap description.
 
 ### Usage
 

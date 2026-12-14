@@ -114,6 +114,19 @@ class ValueDescTag(Tag):
 
 
 @dataclass
+class AliasTag(ValueDescTag):
+    """A tag representing a shell alias."""
+
+    tag: ClassVar[str] = "alias"
+    """The tag name used to identify aliases."""
+
+    name: str
+    """The alias name."""
+    description: str
+    """The alias description."""
+
+
+@dataclass
 class AuthorTag(TextTag):
     """A tag representing an author."""
 
@@ -420,6 +433,19 @@ class OptionTag(Tag):
 
 
 @dataclass
+class PromptTag(ValueDescTag):
+    """A tag representing a shell prompt."""
+
+    tag: ClassVar[str] = "prompt"
+    """The tag name used to identify prompts."""
+
+    name: str
+    """The prompt name, such as PS1."""
+    description: str
+    """The prompt description."""
+
+
+@dataclass
 class SeealsoTag(TextTag):
     """A tag representing "See Also" information."""
 
@@ -437,6 +463,19 @@ class StdinTag(TextTag):
 @dataclass
 class StdoutTag(TextTag):
     """A tag representing the standard output of a script/function."""
+
+
+@dataclass
+class TrapTag(ValueDescTag):
+    """A tag representing a shell trap."""
+
+    tag: ClassVar[str] = "trap"
+    """The tag name used to identify traps."""
+
+    name: str
+    """The signal or event name handled by the trap."""
+    description: str
+    """The trap description."""
 
 
 @dataclass
@@ -476,6 +515,7 @@ class VersionTag(TextTag):
 
 TAGS: dict[str | None, type[Tag]] = {
     None: TextTag,
+    "alias": AliasTag,
     "author": AuthorTag,
     "bug": BugTag,
     "brief": BriefTag,
@@ -493,10 +533,12 @@ TAGS: dict[str | None, type[Tag]] = {
     "license": LicenseTag,
     "note": NoteTag,
     "option": OptionTag,
+    "prompt": PromptTag,
     "seealso": SeealsoTag,
     "stderr": StderrTag,
     "stdin": StdinTag,
     "stdout": StdoutTag,
+    "trap": TrapTag,
     "usage": UsageTag,
     "version": VersionTag,
 }

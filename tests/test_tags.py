@@ -1,5 +1,8 @@
 """Tests for the `tags` module."""
 
+import pytest
+
+from shellman import AliasTag, PromptTag, TrapTag
 from shellman._internal.reader import DocLine
 from shellman._internal.tags import (
     AuthorTag,
@@ -26,6 +29,38 @@ from shellman._internal.tags import (
     UsageTag,
     VersionTag,
 )
+
+
+@pytest.mark.parametrize(
+    ("tag_class", "name"),
+    [(AliasTag, "ll"), (PromptTag, "PS1"), (TrapTag, "EXIT")],
+)
+@pytest.mark.parametrize(
+    ("inline_description", "continuation", "expected_description"),
+    [
+        ("Short description.", ["More details."], "Short description.\nMore details."),
+        ("", ["First line.", "", "Last line."], "First line.\n\nLast line."),
+        ("", [], ""),
+    ],
+)
+def test_alias_prompt_trap_tags(
+    tag_class: type[AliasTag | PromptTag | TrapTag],
+    name: str,
+    inline_description: str,
+    continuation: list[str],
+    expected_description: str,
+) -> None:
+    """Parse names and optional multiline descriptions for shell constructs."""
+    # Descriptions can start on the tag line or on subsequent lines.
+    value = f"{name} {inline_description}" if inline_description else name
+    lines = [DocLine(path="script.sh", lineno=1, tag=tag_class.tag, value=value)]
+    lines.extend(DocLine(path="script.sh", lineno=lineno, tag=None, value=line) for lineno, line in enumerate(continuation, 2))
+
+    tag = tag_class.from_lines(lines)
+
+    assert isinstance(tag, tag_class)
+    assert tag.name == name
+    assert tag.description == expected_description
 
 
 def test_author_tag() -> None:

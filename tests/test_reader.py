@@ -22,6 +22,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
+from shellman import AliasTag, DocStream, PromptTag, TrapTag
 from shellman._internal.reader import _preprocess_lines, _preprocess_stream
 from tests.conftest import get_fake_script
 
@@ -48,3 +51,34 @@ def test_preprocess_lines() -> None:
         blocks = list(_preprocess_lines(_preprocess_stream(stream)))
 
     assert blocks
+
+
+@pytest.mark.parametrize("prefix", ["\\", "@"])
+def test_read_aliases_prompts_and_traps(prefix: str) -> None:
+    """Keep repeated shell constructs and multiline descriptions in separate sections."""
+    # Shell code between documentation blocks must not become documentation.
+    script = f"""\
+## {prefix}alias ll List all files.
+## Include hidden files.
+alias ll='ls -la'
+## {prefix}prompt PS1 Show the current directory.
+PS1='\\w$ '
+## {prefix}trap EXIT Remove temporary files.
+trap cleanup EXIT
+## {prefix}alias gs
+## Show the working tree status.
+alias gs='git status'
+## {prefix}prompt PS2
+PS2='> '
+## {prefix}trap INT
+## Stop the current operation.
+trap stop_operation INT
+"""
+
+    doc = DocStream(script.splitlines(keepends=True))
+
+    assert doc.sections == {
+        "alias": [AliasTag("ll", "List all files.\nInclude hidden files."), AliasTag("gs", "Show the working tree status.")],
+        "prompt": [PromptTag("PS1", "Show the current directory."), PromptTag("PS2", "")],
+        "trap": [TrapTag("EXIT", "Remove temporary files."), TrapTag("INT", "Stop the current operation.")],
+    }
