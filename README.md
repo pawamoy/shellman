@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://rawgit.com/pawamoy/shellman/master/logo.png">
+  <img src="https://raw.githubusercontent.com/pawamoy/shellman/master/logo.png">
 </p>
 
 <h1 align="center">Shell Script Documentation</h1>
@@ -61,7 +61,7 @@ Options:
 You can see more examples in the documentation: https://pawamoy.github.io/shellman/.
 
 <h2 align="center">Demo</h2>
-<p align="center"><img src="https://rawgit.com/pawamoy/shellman/master/demo.svg"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/pawamoy/shellman/master/demo.svg"></p>
 
 In the demo above we saw the three builtin templates:
 helptext, manpage and wikipage.

@@ -136,7 +136,7 @@ def _names() -> list[str]:
 
 def _parser_choices() -> tuple[str]:
     class TemplateChoice(tuple):  # noqa: SLOT001
-        def __contains__(self, item: str) -> bool:  # ty:ignore[invalid-method-override]
+        def __contains__(self, item: str) -> bool:  # ty:ignore[incompatible-method-override]
             return super().__contains__(item) or item.startswith("path:")
 
     return TemplateChoice(_names())  # type: ignore[return-value]

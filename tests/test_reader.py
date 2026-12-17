@@ -78,7 +78,10 @@ trap stop_operation INT
     doc = DocStream(script.splitlines(keepends=True))
 
     assert doc.sections == {
-        "alias": [AliasTag("ll", "List all files.\nInclude hidden files."), AliasTag("gs", "Show the working tree status.")],
+        "alias": [
+            AliasTag("ll", "List all files.\nInclude hidden files."),
+            AliasTag("gs", "Show the working tree status."),
+        ],
         "prompt": [PromptTag("PS1", "Show the current directory."), PromptTag("PS2", "")],
         "trap": [TrapTag("EXIT", "Remove temporary files."), TrapTag("INT", "Stop the current operation.")],
     }

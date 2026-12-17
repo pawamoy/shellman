@@ -54,7 +54,9 @@ def test_alias_prompt_trap_tags(
     # Descriptions can start on the tag line or on subsequent lines.
     value = f"{name} {inline_description}" if inline_description else name
     lines = [DocLine(path="script.sh", lineno=1, tag=tag_class.tag, value=value)]
-    lines.extend(DocLine(path="script.sh", lineno=lineno, tag=None, value=line) for lineno, line in enumerate(continuation, 2))
+    lines.extend(
+        DocLine(path="script.sh", lineno=lineno, tag=None, value=line) for lineno, line in enumerate(continuation, 2)
+    )
 
     tag = tag_class.from_lines(lines)
 
