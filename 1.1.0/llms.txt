@@ -1,0 +1,11 @@
+# shellman
+
+> Write documentation in comments and render it with templates.
+
+## Usage
+
+- [Overview](<https://pawamoy.github.io/shellman/1.1.0/index.md>)
+
+## API
+
+- [API reference](<https://pawamoy.github.io/shellman/1.1.0/reference/api/index.md>)
