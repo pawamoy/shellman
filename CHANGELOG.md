@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 <!-- insertion marker -->
+## [1.1.0](https://github.com/pawamoy/shellman/releases/tag/1.1.0) - 2026-12-21
+
+<small>[Compare with 1.0.3](https://github.com/pawamoy/shellman/compare/1.0.3...1.1.0)</small>
+
+### Features
+
+- Allow documenting aliases, prompts and traps ([3e9c240](https://github.com/pawamoy/shellman/commit/3e9c240303cf50ceffde0e09838efc83fb05ffe9) by Timothée Mazzucotelli). [Issue-40](https://github.com/pawamoy/shellman/issues/40)
+
 ## [1.0.3](https://github.com/pawamoy/shellman/releases/tag/1.0.3) - 2026-10-06
 
 <small>[Compare with 1.0.2](https://github.com/pawamoy/shellman/compare/1.0.2...1.0.3)</small>
